@@ -999,12 +999,12 @@ export default {
         variation.weight = this.$settings.track_weight == 1 && this.item.track_weight == 1 ? 1 : 0;
         let item = this.form.items.find(i => i.item_id == this.item.id);
         if (item) {
-          item.quantity += 1;
-          item.weight += this.$settings.track_weight == 1 && item.track_weight == 1 ? 1 : 0;
+          item.quantity = parseFloat(item.quantity || 0) + 1;
+          item.weight = parseFloat(item.weight || 0) + (this.$settings.track_weight == 1 && item.track_weight == 1 ? 1 : 0);
           let exist = item.selected.variations.length ? item.selected.variations.find(v => v.id == variation.id) : null;
           if (exist) {
-            exist.quantity += 1;
-            exist.weight += this.$settings.track_weight == 1 && item.track_weight == 1 ? 1 : 0;
+            exist.quantity = parseFloat(exist.quantity || 0) + 1;
+            exist.weight = parseFloat(exist.weight || 0) + (this.$settings.track_weight == 1 && item.track_weight == 1 ? 1 : 0);
           } else {
             item.selected.variations.push(variation);
           }
@@ -1033,8 +1033,8 @@ export default {
       } else {
         let item = this.form.items.find(i => i.id == v.id);
         if (item) {
-          item.quantity += 1;
-          item.weight += this.$settings.track_weight == 1 && item.track_weight == 1 ? 1 : 0;
+          item.quantity = parseFloat(item.quantity || 0) + 1;
+          item.weight = parseFloat(item.weight || 0) + (this.$settings.track_weight == 1 && item.track_weight == 1 ? 1 : 0);
         } else {
           this.form.items.push({ ...v, quantity: 1, unit_id: v.unit_id, weight: v.track_weight == 1 ? 1 : 0 });
         }
